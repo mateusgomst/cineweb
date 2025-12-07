@@ -1,0 +1,184 @@
+{
+  "cinema": {
+    "id": 1,
+    "nome": "CineWeb",
+    "endereco": "Rua Principal, 123"
+  },
+  "filmes": [
+    {
+      "id": "7bd5",
+      "titulo": "FILME 2",
+      "sinopse": "SINOPSE FILME 2",
+      "classificacao": "Livre",
+      "duracao": 123,
+      "elenco": "ATOR 1,2,3",
+      "genero": "Comédia",
+      "dataInicialExibicao": "2025-12-20",
+      "dataFinalExibicao": "2025-12-22"
+    },
+    {
+      "id": "1f76",
+      "titulo": "FILME 3",
+      "sinopse": "FILME 3, FILME 3",
+      "classificacao": "12",
+      "duracao": 123,
+      "elenco": "ATOR 2,3",
+      "genero": "Drama",
+      "dataInicialExibicao": "2025-12-06",
+      "dataFinalExibicao": "2025-12-07"
+    }
+  ],
+  "salas": [
+    {
+      "id": "8114",
+      "numero": 2,
+      "capacidade": 15,
+      "poltronas": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "sessoes": [
+    {
+      "id": "ee44",
+      "horarioExibicao": "2025-12-27T12:41",
+      "filmeId": "7bd5",
+      "salaId": "8114"
+    }
+  ],
+  "ingressos": [
+    {
+      "id": "9c31",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "c837",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "dd32",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "8012",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "135b",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "5f4e",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "21e8",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "7109",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "5190",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "7509",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "016a",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "9262",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "b19d",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "8f38",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "84ba",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    },
+    {
+      "id": "d154",
+      "valorInteira": 30,
+      "valorMeia": 15,
+      "tipo": "inteira",
+      "sessaoId": "ee44"
+    }
+  ],
+  "pedidos": [],
+  "lancheCombos": []
+}
