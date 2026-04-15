@@ -1,41 +1,21 @@
 import { z } from 'zod';
-import { Genero } from '../types';
 
 export const filmeSchema = z.object({
-  titulo: z.string()
-    .min(1, 'Título é obrigatório')
-    .max(100, 'Título muito longo'),
-  sinopse: z.string()
-    .min(10, 'A sinopse deve ter no mínimo 10 caracteres')
-    .max(500, 'Sinopse muito longa'),
-  classificacao: z.string()
-    .min(1, 'Classificação é obrigatória'),
-  duracao: z.number()
+  title: z.string()
+    .min(1, 'Titulo e obrigatorio')
+    .max(160, 'Titulo muito longo'),
+  genreId: z.number()
+    .int('Genero invalido')
+    .positive('Genero invalido'),
+  ageRating: z.string()
+    .min(1, 'Classificacao e obrigatoria'),
+  duration: z.number()
     .positive('Duração deve ser um número positivo')
-    .min(1, 'Duração deve ser maior que 0'),
-  elenco: z.string()
-    .min(1, 'Elenco é obrigatório'),
-  genero: z.string()
-    .refine((val) => Object.values(Genero).includes(val as any), {
-      message: 'Selecione um gênero válido'
-    }),
-  dataInicialExibicao: z.string()
-    .min(1, 'Data inicial é obrigatória'),
-  dataFinalExibicao: z.string()
-    .min(1, 'Data final é obrigatória')
-}).refine(data => {
-  const dataInicial = new Date(data.dataInicialExibicao);
-  const dataFinal = new Date(data.dataFinalExibicao);
-  return dataFinal >= dataInicial;
-}, {
-  message: 'Data final deve ser posterior à data inicial',
-  path: ['dataFinalExibicao']
+    .min(1, 'Duracao deve ser maior que 0'),
 });
 
 export const salaSchema = z.object({
-  numero: z.number()
-    .int('Número deve ser inteiro')
-    .positive('Número deve ser positivo'),
+  identifier: z.string().min(1, 'Identificador e obrigatorio'),
   capacidade: z.number()
     .int('Capacidade deve ser inteira')
     .positive('Capacidade deve ser positiva')
@@ -43,15 +23,14 @@ export const salaSchema = z.object({
 });
 
 export const sessaoSchema = z.object({
-  horarioExibicao: z.string().min(1, 'Horário é obrigatório'),
+  dateTime: z.string().min(1, 'Data/hora e obrigatoria'),
   filmeId: z.union([z.number(), z.string()]),
-  salaId: z.union([z.number(), z.string()])
+  salaId: z.union([z.number(), z.string()]),
+  ticketPrice: z.number().positive(),
 });
 
 export const ingressoSchema = z.object({
-  tipo: z.enum(['inteira', 'meia']),
-  valorInteira: z.number().positive(),
-  valorMeia: z.number().positive(),
+  type: z.enum(['FULL', 'HALF']),
   sessaoId: z.union([z.number(), z.string()])
 });
 

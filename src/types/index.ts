@@ -1,79 +1,177 @@
-export const Genero = {
-  ACAO: "Ação",
-  COMEDIA: "Comédia",
-  DRAMA: "Drama",
-  TERROR: "Terror",
-  FICCAO: "Ficção Científica",
-  ROMANCE: "Romance",
-  ANIMACAO: "Animação",
-  AVENTURA: "Aventura"
-} as const;
+export type TicketType = 'FULL' | 'HALF';
+export type OrderItemType = 'TICKET' | 'COMBO';
 
-export type Genero = typeof Genero[keyof typeof Genero];
-
-export interface Cinema {
+export interface Genre {
   id: number;
-  nome: string;
-  endereco: string;
+  name: string;
 }
 
-export interface Filme {
+export interface Movie {
   id: number;
-  titulo: string;
-  sinopse: string;
-  classificacao: string;
-  duracao: number;
-  elenco: string;
-  genero: Genero;
-  dataInicialExibicao: string;
-  dataFinalExibicao: string;
+  title: string;
+  genreId: number;
+  duration: number;
+  ageRating: string;
+  genre?: Genre;
 }
 
-export interface Sala {
+export interface Room {
   id: number;
-  numero: number;
-  capacidade: number;
-  poltronas: number[][];
+  identifier: string;
+  capacity: number;
 }
 
-export interface Sessao {
-  id?: number | string;
-  horarioExibicao: string;
-  filmeId: number | string;
-  salaId: number | string;
-}
-
-export interface SessaoDetalhada extends Sessao {
-  filme?: Filme;
-  sala?: Sala;
-}
-
-export interface Ingresso {
+export interface Session {
   id: number;
-  valorInteira: number;
-  valorMeia: number;
-  tipo: 'inteira' | 'meia';
-  sessaoId: number;
+  movieId: number;
+  roomId: number;
+  dateTime: string;
+  ticketPrice: number;
+  movie?: Movie;
+  room?: Room;
+  _count?: {
+    tickets: number;
+  };
 }
 
-export interface IngressoDetalhado extends Ingresso {
-  sessao?: SessaoDetalhada;
-}
-
-export interface LancheCombo {
+export interface Ticket {
   id: number;
-  nome: string;
-  descricao: string;
-  valorUnitario: number;
-  qtUnidade: number;
-  subtotal: number;
+  sessionId: number;
+  buyerId: string;
+  type: TicketType;
+  paidValue: number;
+  isPaid: boolean;
+  paidAt?: string | null;
+  session?: Session;
+  buyer?: UserPublic;
 }
 
-export interface Pedido {
+export interface SnackCombo {
   id: number;
-  qtInteira: number;
-  qtMeia: number;
-  ingressos: number[];
-  lanches: number[];
-  valorTotal: number;
+  name: string;
+  description: string;
+  price: number;
+}
+
+export interface OrderItem {
+  id: number;
+  orderId: number;
+  type: OrderItemType;
+  referenceId: number;
+  value: number;
+}
+
+export interface Order {
+  id: number;
+  dateTime: string;
+  totalValue: number;
+  items: OrderItem[];
+}
+
+export interface UserPublic {
+  id: string;
+  email: string;
+  name: string;
+  profileId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface Profile {
+  id: string;
+  name: string;
+  createdAt: string;
+  updatedAt: string;
+  users?: UserPublic[];
+}
+
+export interface Address {
+  id: string;
+  street: string;
+  number: number;
+  city: string;
+  state: string;
+  zipCode: string;
+  userId: string;
+  createdAt: string;
+  updatedAt: string;
+  user?: UserPublic;
+}
+
+export interface User {
+  id: string;
+  email: string;
+  name: string;
+  profileId: string;
+  profile?: Profile;
+  address?: Pick<Address, 'id' | 'city' | 'state'> | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AuthResponse {
+  accessToken: string;
+  user: User;
+}
+
+export interface CreateGenrePayload {
+  name: string;
+}
+
+export interface CreateMoviePayload {
+  title: string;
+  genreId: number;
+  duration: number;
+  ageRating: string;
+}
+
+export interface CreateRoomPayload {
+  identifier: string;
+  capacity: number;
+}
+
+export interface CreateSessionPayload {
+  movieId: number;
+  roomId: number;
+  dateTime: string;
+  ticketPrice: number;
+}
+
+export interface CreateTicketPayload {
+  sessionId: number;
+  type: TicketType;
+  paidValue?: number;
+}
+
+export interface CreateSnackComboPayload {
+  name: string;
+  description: string;
+  price: number;
+}
+
+export interface CreateOrderPayload {
+  items: Array<{
+    type: OrderItemType;
+    referenceId: number;
+  }>;
+}
+
+export interface CreateProfilePayload {
+  name: string;
+}
+
+export interface CreateUserPayload {
+  email: string;
+  password: string;
+  name: string;
+  profileId: string;
+}
+
+export interface CreateAddressPayload {
+  street: string;
+  number: number;
+  city: string;
+  state: string;
+  zipCode: string;
+  userId: string;
 }
